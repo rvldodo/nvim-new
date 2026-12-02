@@ -5,6 +5,24 @@ return {
    ---@type snacks.Config
    opts = {
       bigfile = { enabled = true },
+      -- Inline images + ```mermaid blocks in markdown (kitty graphics protocol).
+      -- Needs: imagemagick, ghostscript, mmdc (npm i -g @mermaid-js/mermaid-cli).
+      image = {
+         enabled = true,
+         convert = {
+            mermaid = function()
+               local theme = vim.o.background == "light" and "neutral" or "dark"
+               return {
+                  "-p", vim.fn.expand("~/.config/mermaid/puppeteer.json"),
+                  "-i", "{src}",
+                  "-o", "{file}",
+                  "-b", "transparent",
+                  "-t", theme,
+                  "-s", "{scale}",
+               }
+            end,
+         },
+      },
       dashboard = {
          enabled = true,
          width = 56,
